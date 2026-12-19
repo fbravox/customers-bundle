@@ -43,7 +43,7 @@
                 <tr>
                     <td>{{ cliente.id }}</td>
                     <td>{{ cliente.nome }}</td>
-                    <td>{{ cliente.documento }}</td>
+                    <td>{{ cliente.documento|documento }}</td>
                     <td>{{ cliente.email }}</td>
                     <td class="text-end">
                         <a href="{{ path('novosga_customers_tickets', { id: cliente.id }) }}" class="btn btn-outline-secondary me-1">

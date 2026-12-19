@@ -26,6 +26,7 @@
                 <th>{{ 'label.service'|trans }}</th>
                 <th>{{ 'label.priority'|trans }}</th>
                 <th>{{ 'label.date'|trans }}</th>
+                <th>Processos</th>
                 <th>{{ 'label.status'|trans }}</th>
             </tr>
         </thead>
@@ -36,12 +37,38 @@
                     <td>{{ a.unidade }}</td>
                     <td>{{ a.servico }}</td>
                     <td>{{ a.prioridade }}</td>
-                    <td>{{ a.dataChegada|date('d/m/Y H:i', a.unidade.timezone) }}</td>
+                    <td>{{ a.dataChegada|date('d/m/Y H:i') }}</td>
+                    <td>
+                        {% for processo in a.processos %}
+                            <span class="badge text-bg-light border font-monospace me-1">{{ processo|processo }}</span>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endfor %}
+                    </td>
                     <td>{{ a.status }}</td>
                 </tr>
+                {% if a.subservicos or a.observacaoTriagem or a.observacao %}
+                    <tr class="table-light">
+                        <td colspan="7">
+                            {% if a.subservicos %}
+                                <div class="mb-1"><strong>Subserviços:</strong> {{ a.subservicos|join(', ') }}</div>
+                            {% endif %}
+                            {% if a.observacaoTriagem %}
+                                <div class="mb-1"><strong>Observação da triagem:</strong> {{ a.observacaoTriagem }}
+                                    {% if a.observacaoTriagemAutor %}<small class="text-muted">(por {{ a.observacaoTriagemAutor }})</small>{% endif %}
+                                </div>
+                            {% endif %}
+                            {% if a.observacao %}
+                                <div><strong>Observação do atendimento:</strong> {{ a.observacao }}
+                                    {% if a.observacaoAtendimentoAutor %}<small class="text-muted">(por {{ a.observacaoAtendimentoAutor }})</small>{% endif %}
+                                </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endif %}
             {% else %}
                 <tr>
-                    <td colspan="3" class="text-center text-muted">{{ 'label.no_tickets'|trans }}</td>
+                    <td colspan="7" class="text-center text-muted">{{ 'label.no_tickets'|trans }}</td>
                 </tr>
             {% endfor %}
         </tbody>
